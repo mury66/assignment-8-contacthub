@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f9fa" />
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/index.js" defer></script>
+  </head>
+  <body class="bg-1 fg-body">
+    <header class="navbar bg-white border-bottom shadow-sm py-3">
+      <div class="container app-container d-flex justify-content-between align-items-center">
+        <a class="d-flex align-items-center gap-3 text-decoration-none fg-body" href="#" aria-label="ContactHub home">
+          <span class="d-inline-flex align-items-center justify-content-center rounded-8 bg-accent fg-white shadow px-3 py-2">
+            <i class="fa-solid fa-address-book" aria-hidden="true"></i>
+          </span>
+          <span>
+            <span class="d-block fw-bold text-xl lh-1">Contact<span class="fg-accent">Hub</span></span>
+            <span class="d-block fg-secondary text-sm mt-1">Smart Contact Manager</span>
+          </span>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-solid theme-accent rounded-8 px-3" id="openContactModal" type="button" aria-label="Add Contact">
+            <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>
+            <span>Add Contact</span>
+          </button>
+          <span class="d-none sm:d-inline-flex align-items-center justify-content-center rounded-circle bg-inverse fg-white fw-semibold px-3 py-2" aria-label="Your profile">M</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container app-container py-4 lg:py-5">
+      <section class="row g-3 mb-4 stats-grid" aria-label="Contact statistics">
+        <article class="col-12 sm:col-4 stat-card">
+          <div class="card shadow-sm rounded-8 h-100">
+            <div class="card-body d-flex flex-row align-items-center gap-3 p-3 lg:p-4">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-8 bg-primary fg-white text-lg p-3">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+              </span>
+              <div><p class="mb-1 fg-secondary text-sm text-uppercase fw-semibold">Total</p><strong class="text-2xl lh-1" id="totalCount">0</strong></div>
+            </div>
+          </div>
+        </article>
+        <article class="col-12 sm:col-4 stat-card">
+          <div class="card shadow-sm rounded-8 h-100">
+            <div class="card-body d-flex flex-row align-items-center gap-3 p-3 lg:p-4">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-8 bg-warning fg-white text-lg p-3">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+              </span>
+              <div><p class="mb-1 fg-secondary text-sm text-uppercase fw-semibold">Favorites</p><strong class="text-2xl lh-1" id="favoriteCount">0</strong></div>
+            </div>
+          </div>
+        </article>
+        <article class="col-12 sm:col-4 stat-card">
+          <div class="card shadow-sm rounded-8 h-100">
+            <div class="card-body d-flex flex-row align-items-center gap-3 p-3 lg:p-4">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-8 bg-danger fg-white text-lg p-3">
+                <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+              </span>
+              <div><p class="mb-1 fg-secondary text-sm text-uppercase fw-semibold">Emergency</p><strong class="text-2xl lh-1" id="emergencyCount">0</strong></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="row g-4">
+        <section class="col-12 lg:col-9" aria-labelledby="contactsHeading">
+          <div class="mb-3">
+            <h1 class="text-2xl fw-bold mb-1" id="contactsHeading">All Contacts</h1>
+            <p class="fg-secondary mb-3" id="contactsSubtitle">Manage and organize your 0 contacts</p>
+            <label class="input-group">
+              <span class="input-group-text bg-white fg-secondary"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+              <input class="form-control py-2" id="contactSearch" type="search" placeholder="Search by name, phone, or email..." autocomplete="off" aria-label="Search contacts" />
+            </label>
+          </div>
+          <div class="row g-3" id="contactsGrid"></div>
+          <div class="text-center fg-secondary py-5 empty-state" id="contactsEmpty">
+            <i class="fa-solid fa-address-book text-4xl mb-3 d-block fg-4 opacity-50" aria-hidden="true"></i>
+            <p class="fw-semibold fg-body mb-1" id="emptyTitle">No contacts yet</p>
+            <span class="text-sm" id="emptySubtitle">Click "Add Contact" to get started</span>
+          </div>
+        </section>
+
+        <aside class="col-12 lg:col-3">
+          <div class="d-grid gap-3">
+            <article class="card shadow-sm rounded-8 overflow-hidden quick-panel">
+              <div class="card-header border-0 bg-subtle-warning p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="d-inline-flex align-items-center justify-content-center rounded-7 bg-warning fg-white p-2"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                  <div><h2 class="text-md fw-bold mb-1">Favorites</h2><p class="text-sm fg-secondary mb-0">Quick access to starred contacts</p></div>
+                </div>
+              </div>
+              <div class="card-body p-0" id="favoritesList"></div>
+              <p class="fg-secondary text-sm text-center my-0 py-5" id="favoritesEmpty">No favorites yet</p>
+            </article>
+            <article class="card shadow-sm rounded-8 overflow-hidden quick-panel">
+              <div class="card-header border-0 bg-subtle-danger p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="d-inline-flex align-items-center justify-content-center rounded-7 bg-danger fg-white p-2"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+                  <div><h2 class="text-md fw-bold mb-1">Emergency</h2><p class="text-sm fg-secondary mb-0">Important contacts for urgent calls</p></div>
+                </div>
+              </div>
+              <div class="card-body p-0" id="emergencyList"></div>
+              <p class="fg-secondary text-sm text-center my-0 py-5" id="emergencyEmpty">No emergency contacts</p>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <dialog class="p-0 border-0 rounded-9 shadow-lg contact-dialog" id="contactModal" aria-labelledby="modalTitle">
+      <div class="bg-body rounded-9 overflow-hidden">
+          <div class="d-flex align-items-center justify-content-between border-bottom p-3">
+            <h2 class="text-lg fw-bold mb-0" id="modalTitle">Add New Contact</h2>
+            <button class="btn btn-icon btn-subtle theme-secondary rounded-circle close-modal" type="button" aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+          </div>
+          <form id="contactForm" novalidate>
+            <div class="p-3">
+              <div class="d-flex flex-column align-items-center gap-2 mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary fg-white text-2xl p-4" id="photoPreview"><i class="fa-solid fa-user" aria-hidden="true"></i></div>
+                <label class="btn btn-subtle theme-secondary rounded-7" for="contactPhoto"><i class="fa-solid fa-camera me-1" aria-hidden="true"></i> Change Photo</label>
+                <input id="contactPhoto" type="file" accept="image/*" hidden />
+              </div>
+              <div class="row g-3">
+                <label class="col-12">
+                  <span class="form-label">Full Name <b class="fg-danger">*</b></span>
+                  <input class="form-control" id="contactName" name="name" type="text" placeholder="Enter full name" autocomplete="name" maxlength="80" required />
+                  <small class="field-error fg-danger text-sm"></small>
+                </label>
+                <label class="md:col-6">
+                  <span class="form-label">Phone Number <b class="fg-danger">*</b></span>
+                  <input class="form-control" id="contactPhone" name="phone" type="tel" placeholder="e.g., 01012345678" autocomplete="tel" maxlength="24" required />
+                  <small class="field-error fg-danger text-sm"></small>
+                </label>
+                <label class="md:col-6">
+                  <span class="form-label">Email Address</span>
+                  <input class="form-control" id="contactEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" maxlength="254" />
+                  <small class="field-error fg-danger text-sm"></small>
+                </label>
+                <label class="col-12">
+                  <span class="form-label">Address</span>
+                  <input class="form-control" id="contactAddress" name="address" type="text" placeholder="Enter address" autocomplete="street-address" maxlength="160" />
+                </label>
+                <label class="md:col-6">
+                  <span class="form-label">Group</span>
+                  <select class="form-control" id="contactGroup" name="group">
+                    <option value="">Select a group</option>
+                    <option>Family</option>
+                    <option>Friends</option>
+                    <option>Work</option>
+                    <option>School</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label class="md:col-6">
+                  <span class="form-label">Notes</span>
+                  <input class="form-control" id="contactNotes" name="notes" type="text" placeholder="Add notes about this contact" maxlength="240" />
+                </label>
+              </div>
+              <div class="d-flex flex-wrap gap-4 mt-3">
+                <label class="d-flex align-items-center gap-2 mb-0">
+                  <input id="contactFavorite" type="checkbox" />
+                  <span class="fg-warning"><i class="fa-solid fa-star me-1" aria-hidden="true"></i>Favorite</span>
+                </label>
+                <label class="d-flex align-items-center gap-2 mb-0">
+                  <input id="contactEmergency" type="checkbox" />
+                  <span class="fg-danger"><i class="fa-solid fa-heart-pulse me-1" aria-hidden="true"></i>Emergency</span>
+                </label>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 border-top p-3">
+              <button class="btn btn-subtle theme-secondary close-modal" type="button">Cancel</button>
+              <button class="btn btn-solid theme-primary" id="saveContact" type="submit"><i class="fa-solid fa-floppy-disk me-1" aria-hidden="true"></i> Save Contact</button>
+            </div>
+          </form>
+      </div>
+    </dialog>
+
+    <dialog class="p-0 border-0 rounded-9 shadow-lg text-center delete-dialog" id="deleteDialog" aria-labelledby="deleteTitle" aria-describedby="deleteMessage">
+      <div class="p-3">
+          <div class="p-3">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-subtle-danger fg-danger p-3 mb-3"><i class="fa-solid fa-trash-can text-xl" aria-hidden="true"></i></span>
+            <h2 class="text-lg fw-bold" id="deleteTitle">Delete contact?</h2>
+            <p class="fg-secondary text-sm mb-0" id="deleteMessage">This contact will be permanently removed.</p>
+          </div>
+          <div class="d-flex justify-content-center gap-2 pb-3">
+            <button class="btn btn-subtle theme-secondary" id="cancelDelete" type="button">Cancel</button>
+            <button class="btn btn-solid theme-danger" id="confirmDelete" type="button">Delete</button>
+          </div>
+      </div>
+    </dialog>
+
+    <div class="position-fixed bottom-0 end-0 p-3 toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
